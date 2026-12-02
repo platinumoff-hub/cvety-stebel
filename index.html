@@ -358,6 +358,23 @@
     -webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent 36%,#000 46%);
     -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent 36%,#000 46%);mask-composite:intersect}
 }
+/* телефон горизонтально: текст слева, букет справа, ничего ни на чём не лежит */
+@media (orientation:landscape) and (max-height:500px){
+  .hero__scrim,.hero__chat,.hero__card,.hero__floor{display:none}
+  .hero__back{transform:none!important}
+  .hero__back picture{position:absolute;left:62%;right:env(safe-area-inset-right,0px);bottom:0;top:calc(4.75rem + env(safe-area-inset-top,0px));overflow:hidden}
+  .hero__back picture img{width:auto;height:170%;left:50%;top:-63%;transform:translateX(-50%)!important;aspect-ratio:9/16;
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent 36%,#000 46%);
+    -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent 36%,#000 46%);mask-composite:intersect}
+  .hero__copy{top:calc(4.75rem + env(safe-area-inset-top,0px));bottom:auto;max-width:calc(60% - max(1.25rem,env(safe-area-inset-left,0px)))}
+  .hero__label{font-size:1rem;letter-spacing:.04em;margin-bottom:.35rem;line-height:1.25}
+  .hero__copy .v-display{font-size:1.6rem;line-height:1.1;max-width:none}
+  .hero__copy .v-lede{font-size:1rem;line-height:1.35;margin-top:.5rem;max-width:none}
+  .hero__cta{margin-top:.7rem;gap:.4rem 1rem;flex-wrap:wrap}
+  .hero__cta .v-btn{min-height:44px;padding-top:.5rem;padding-bottom:.5rem}
+  .hero__tel{font-size:1rem}
+  @media (max-height:400px){.hero__label{display:none}.hero__copy{top:calc(4.5rem + env(safe-area-inset-top,0px))}.hero__copy .v-display{font-size:1.45rem}.hero__cta{margin-top:.5rem;gap:.2rem 1rem}}
+}
 </style>
 </head>
 <body>
@@ -380,7 +397,7 @@
       <div data-v-stage>
         <div class="v-layer hero__back" data-v-parallax="-0.6">
           <picture>
-            <source media="(max-width: 860px)" srcset="assets/hero-m.webp">
+            <source media="(max-width: 860px), (orientation: landscape) and (max-height: 500px)" srcset="assets/hero-m.webp">
             <img src="assets/hero.webp" alt="" width="1920" height="1080" fetchpriority="high">
           </picture>
         </div>
