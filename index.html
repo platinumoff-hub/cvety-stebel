@@ -348,6 +348,16 @@
 .cookie button{font:inherit;font-weight:600;min-width:2.75rem;min-height:2.75rem;padding:0 1.2rem;border-radius:999px;border:0;background:#2f6b4d;color:#f8f3ef;cursor:pointer}
 @media (max-width:860px) and (max-height:800px){.hero__chat{display:none}}
 .price__note{margin-top:1.2rem;font-size:1rem;color:var(--v-accent)}
+/* телефон и планшет в портрете: букет начинается ниже текста (--copy-end считает скрипт), ничего ни на чём не лежит */
+@media (max-width:860px) and (orientation:portrait){
+  .hero__scrim,.hero__chat,.hero__card{display:none}
+  .hero__back{transform:none!important}
+  .hero__back picture{position:absolute;left:0;right:0;bottom:0;top:calc(var(--copy-end,62svh) + 8px);overflow:hidden}
+  /* в кадре 9:16 букет занимает высоту от 37% до 94%: растягиваем эту часть на свободное место */
+  .hero__back picture img{width:auto;height:170%;left:50%;top:-63%;transform:translateX(-50%)!important;aspect-ratio:9/16;
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent 36%,#000 46%);
+    -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent 36%,#000 46%);mask-composite:intersect}
+}
 </style>
 </head>
 <body>
@@ -618,6 +628,15 @@
     document.getElementById('kchasu').setAttribute('data-v-span', '1.8');
   }
   Vibe.mount(document.querySelector('.v-page'));
+  // Телефон в портрете: верх фото = низ блока текста, CSS читает --copy-end.
+  (function () {
+    var copy = document.querySelector('#top .hero__copy');
+    function sync() { document.documentElement.style.setProperty('--copy-end', (copy.offsetTop + copy.offsetHeight) + 'px'); }
+    sync();
+    if (window.ResizeObserver) new ResizeObserver(sync).observe(copy);
+    window.addEventListener('resize', sync);
+    window.addEventListener('load', sync);
+  })();
 
   // Шапка: подложка после 40 px прокрутки, чтобы текст секций не просвечивал.
   (function () {
